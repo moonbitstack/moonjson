@@ -140,6 +140,7 @@ pre,
   text-decoration: none;
 }
 
+.wordmark .logo { width: 30px; height: 30px; flex: none; }
 .wordmark .glyph {
   display: grid;
   place-items: center;

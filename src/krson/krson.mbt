@@ -149,7 +149,7 @@ pub fn dump(
   for s in table {
     let bytes = @utf8.encode(s[:])
     write_varint(buf, bytes.length().to_uint64())
-    buf.write_bytes(bytes[:])
+    buf.write_bytesview(bytes[:])
   }
   write_value(buf, value, seen, policy)
   buf.to_bytes()

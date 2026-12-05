@@ -50,7 +50,7 @@ fn write(
 fn text(buf : Buffer, s : StringView) -> Unit {
   let bytes = @utf8.encode(s)
   head(buf, 3, bytes.length().to_uint64())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -68,7 +68,7 @@ fn object(
           _ => raise @moonjson.Unwritable(why="\"$bytes\" wants lowercase hex")
         }
         head(buf, 2, bytes.length().to_uint64())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
         return
       }
       _ => ()
@@ -224,12 +224,12 @@ fn bignum(buf : Buffer, text : String) -> Unit {
     head(buf, 6, 3UL)
     let bytes = decimal_bytes(decrement(text[1:].to_owned())[:])
     head(buf, 2, bytes.length().to_uint64())
-    buf.write_bytes(bytes[:])
+    buf.write_bytesview(bytes[:])
   } else {
     head(buf, 6, 2UL)
     let bytes = decimal_bytes(text[:])
     head(buf, 2, bytes.length().to_uint64())
-    buf.write_bytes(bytes[:])
+    buf.write_bytesview(bytes[:])
   }
 }
 

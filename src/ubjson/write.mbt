@@ -32,7 +32,7 @@ fn string(buf : Buffer, s : StringView) -> Unit {
   let bytes = @utf8.encode(s)
   buf.write_byte(0x53) // S
   write_count(buf, bytes.length())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -180,7 +180,7 @@ fn write_high(buf : Buffer, text : String) -> Unit {
   buf.write_byte(0x48) // H
   write_count(buf, text.length())
   let bytes = @utf8.encode(text[:])
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|

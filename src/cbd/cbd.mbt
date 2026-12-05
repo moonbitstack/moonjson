@@ -303,7 +303,7 @@ fn write_dict_key(buf : Buffer, key : String) -> Unit {
     buf.write_byte((0x80 | (n >> 8)).to_byte())
     buf.write_byte((n & 0xFF).to_byte())
   }
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -322,7 +322,7 @@ fn write(
       let bytes = @utf8.encode(s[:])
       buf.write_byte(0x60)
       write_varint(buf, bytes.length())
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
     }
     Array(items) => {
       buf.write_byte(0x81)

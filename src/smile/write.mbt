@@ -47,7 +47,7 @@ fn string(buf : Buffer, s : StringView) -> Unit {
   buf.write_byte(0x22)
   let bytes = @utf8.encode(s)
   put_vint(buf, bytes.length())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -88,7 +88,7 @@ fn object(
         }
         buf.write_byte(0x24)
         put_vint(buf, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
         return
       }
       _ => ()
@@ -105,7 +105,7 @@ fn object(
     buf.write_byte(0x22)
     let kbytes = @utf8.encode(name[:])
     put_vint(buf, kbytes.length())
-    buf.write_bytes(kbytes[:])
+    buf.write_bytesview(kbytes[:])
     write(buf, members.get(name).unwrap(), policy)
   }
   buf.write_byte(0x3C)

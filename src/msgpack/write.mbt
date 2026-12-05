@@ -48,7 +48,7 @@ fn text(buf : Buffer, s : StringView) -> Unit {
     buf.write_byte(0xDB)
     buf.write_uint_be(count.reinterpret_as_uint())
   }
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -64,7 +64,7 @@ fn binary(buf : Buffer, bytes : Bytes) -> Unit {
     buf.write_byte(0xC6)
     buf.write_uint_be(count.reinterpret_as_uint())
   }
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -101,7 +101,7 @@ fn extension(buf : Buffer, kind : Int32, bytes : Bytes) -> Unit {
     buf.write_uint_be(count.reinterpret_as_uint())
   }
   buf.write_byte(kind.to_byte())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|

@@ -89,7 +89,7 @@ def moonbit_literal(text):
             out.append("\\r")
         elif ch == "\t":
             out.append("\\t")
-        elif code < 0x20 or 0x7E < code < 0xA0 or code > 0xFFFF:
+        elif code < 0x20 or 0x7E < code < 0xA0 or code > 0xFFFF or code in (0x2028, 0x2029):
             out.append("\\u{%04x}" % code)
         else:
             out.append(ch)

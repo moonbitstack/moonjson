@@ -1481,12 +1481,12 @@ let compliance : Array[(String, String, String, String)] = [
     "[\"a\u{10101}b\",\"ab\",\"1\",true,[],{}]", "[[\"a\u{10101}b\"]]",
   ),
   (
-    "functions, match, dot matcher on \\u2028", "$[?match(@, '.')]", "[\" \",\"\\r\",\"\\n\",true,[],{}]",
-    "[[\" \"]]",
+    "functions, match, dot matcher on \\u2028", "$[?match(@, '.')]", "[\"\u{2028}\",\"\\r\",\"\\n\",true,[],{}]",
+    "[[\"\u{2028}\"]]",
   ),
   (
-    "functions, match, dot matcher on \\u2029", "$[?match(@, '.')]", "[\" \",\"\\r\",\"\\n\",true,[],{}]",
-    "[[\" \"]]",
+    "functions, match, dot matcher on \\u2029", "$[?match(@, '.')]", "[\"\u{2029}\",\"\\r\",\"\\n\",true,[],{}]",
+    "[[\"\u{2029}\"]]",
   ),
   (
     "functions, match, result cannot be compared", "$[?match(@.a, 'a.*')==true]",
@@ -1508,15 +1508,15 @@ let compliance : Array[(String, String, String, String)] = [
   ),
   (
     "functions, match, escaped backslash before dot", "$[?match(@, 'a\\\\\\\\.c')]",
-    "[\"abc\",\"a.c\",\"axc\",\"a\\\\ c\"]", "[[\"a\\\\ c\"]]",
+    "[\"abc\",\"a.c\",\"axc\",\"a\\\\\u{2028}c\"]", "[[\"a\\\\\u{2028}c\"]]",
   ),
   (
     "functions, match, escaped left square bracket", "$[?match(@, 'a\\\\[.c')]",
-    "[\"abc\",\"a.c\",\"a[ c\"]", "[[\"a[ c\"]]",
+    "[\"abc\",\"a.c\",\"a[\u{2028}c\"]", "[[\"a[\u{2028}c\"]]",
   ),
   (
     "functions, match, escaped right square bracket", "$[?match(@, 'a[\\\\].]c')]",
-    "[\"abc\",\"a.c\",\"a c\",\"a]c\"]", "[[\"a.c\",\"a]c\"]]",
+    "[\"abc\",\"a.c\",\"a\u{2028}c\",\"a]c\"]", "[[\"a.c\",\"a]c\"]]",
   ),
   (
     "functions, match, explicit caret", "$[?match(@, '^ab.*')]", "[\"abc\",\"axc\",\"ab\",\"xab\"]",
@@ -1580,12 +1580,12 @@ let compliance : Array[(String, String, String, String)] = [
     "[\"a\u{10101}bc\",\"abc\",\"1\",true,[],{}]", "[[\"a\u{10101}bc\"]]",
   ),
   (
-    "functions, search, dot matcher on \\u2028", "$[?search(@, '.')]", "[\" \",\"\\r \\n\",\"\\r\",\"\\n\",true,[],{}]",
-    "[[\" \",\"\\r \\n\"]]",
+    "functions, search, dot matcher on \\u2028", "$[?search(@, '.')]", "[\"\u{2028}\",\"\\r\u{2028}\\n\",\"\\r\",\"\\n\",true,[],{}]",
+    "[[\"\u{2028}\",\"\\r\u{2028}\\n\"]]",
   ),
   (
-    "functions, search, dot matcher on \\u2029", "$[?search(@, '.')]", "[\" \",\"\\r \\n\",\"\\r\",\"\\n\",true,[],{}]",
-    "[[\" \",\"\\r \\n\"]]",
+    "functions, search, dot matcher on \\u2029", "$[?search(@, '.')]", "[\"\u{2029}\",\"\\r\u{2029}\\n\",\"\\r\",\"\\n\",true,[],{}]",
+    "[[\"\u{2029}\",\"\\r\u{2029}\\n\"]]",
   ),
   (
     "functions, search, result cannot be compared", "$[?search(@.a, 'a.*')==true]",
@@ -1608,15 +1608,15 @@ let compliance : Array[(String, String, String, String)] = [
   ),
   (
     "functions, search, escaped backslash before dot", "$[?search(@, 'a\\\\\\\\.c')]",
-    "[\"x abc y\",\"x a.c y\",\"x axc y\",\"x a\\\\ c y\"]", "[[\"x a\\\\ c y\"]]",
+    "[\"x abc y\",\"x a.c y\",\"x axc y\",\"x a\\\\\u{2028}c y\"]", "[[\"x a\\\\\u{2028}c y\"]]",
   ),
   (
     "functions, search, escaped left square bracket", "$[?search(@, 'a\\\\[.c')]",
-    "[\"x abc y\",\"x a.c y\",\"x a[ c y\"]", "[[\"x a[ c y\"]]",
+    "[\"x abc y\",\"x a.c y\",\"x a[\u{2028}c y\"]", "[[\"x a[\u{2028}c y\"]]",
   ),
   (
     "functions, search, escaped right square bracket", "$[?search(@, 'a[\\\\].]c')]",
-    "[\"x abc y\",\"x a.c y\",\"x a c y\",\"x a]c y\"]", "[[\"x a.c y\",\"x a]c y\"]]",
+    "[\"x abc y\",\"x a.c y\",\"x a\u{2028}c y\",\"x a]c y\"]", "[[\"x a.c y\",\"x a]c y\"]]",
   ),
   (
     "functions, value, single-value nodelist", "$[?value(@.*)==4]", "[[4],{\"foo\":4},[5],{\"foo\":5},4]",

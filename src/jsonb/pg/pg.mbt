@@ -287,7 +287,7 @@ fn write(
       let body = Buffer()
       body.write_byte(0x05)
       body.write_uint_be(bytes.length().reinterpret_as_uint())
-      body.write_bytes(bytes[:])
+      body.write_bytesview(bytes[:])
       scalar(buf, body)
     }
     Array(items) => array(buf, items, policy)
@@ -308,7 +308,7 @@ fn scalar(buf : Buffer, body : Buffer) -> Unit {
   let total : Int32 = 4 + body.length()
   let header : Int32 = (total << 2) | 0
   buf.write_uint_be(header.reinterpret_as_uint())
-  buf.write_bytes(body.to_bytes()[:])
+  buf.write_bytesview(body.to_bytes()[:])
 }
 
 ///|
@@ -347,7 +347,7 @@ fn array(
     buf.write_uint_be(entry)
   }
   for part in parts {
-    buf.write_bytes(part[:])
+    buf.write_bytesview(part[:])
   }
 }
 
@@ -369,7 +369,7 @@ fn object(
         let body = Buffer()
         body.write_byte(0x07)
         body.write_uint_be(bytes.length().reinterpret_as_uint())
-        body.write_bytes(bytes[:])
+        body.write_bytesview(bytes[:])
         scalar(buf, body)
         return
       }
@@ -418,7 +418,7 @@ fn object(
     buf.write_uint_be(entry)
   }
   for part in parts {
-    buf.write_bytes(part[:])
+    buf.write_bytesview(part[:])
   }
 }
 

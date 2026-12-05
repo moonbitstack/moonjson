@@ -283,7 +283,7 @@ fn write(
         write(body, item, policy)
       }
       head(buf, 0xB, body.length())
-      buf.write_bytes(body.to_bytes()[:])
+      buf.write_bytesview(body.to_bytes()[:])
     }
     Object(members) => object(buf, members, policy)
   }
@@ -293,7 +293,7 @@ fn write(
 fn text(buf : Buffer, s : StringView) -> Unit {
   let bytes = @utf8.encode(s)
   head(buf, 7, bytes.length())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -312,7 +312,7 @@ fn object(
           _ => raise @moonjson.Unwritable(why="\"$bytes\" wants lowercase hex")
         }
         head(buf, 6, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
         return
       }
       _ => ()
@@ -329,7 +329,7 @@ fn object(
     write(body, members.get(name).unwrap(), policy)
   }
   head(buf, 0xC, body.length())
-  buf.write_bytes(body.to_bytes()[:])
+  buf.write_bytesview(body.to_bytes()[:])
 }
 
 ///|
@@ -359,23 +359,23 @@ fn number(buf : Buffer, n : Double, repr : String?) -> Unit {
       if is_integer_text(text) {
         let bytes = @utf8.encode(text[:])
         head(buf, 3, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
       } else {
         let bytes = @utf8.encode(text[:])
         head(buf, 5, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
       }
     None =>
       if !n.is_nan() && !n.is_inf() && n == @double.trunc(n) {
         let text = n.to_string()
         let bytes = @utf8.encode(text[:])
         head(buf, 3, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
       } else {
         let text = float_text(n)
         let bytes = @utf8.encode(text[:])
         head(buf, 5, bytes.length())
-        buf.write_bytes(bytes[:])
+        buf.write_bytesview(bytes[:])
       }
   }
 }

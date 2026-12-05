@@ -152,12 +152,12 @@ fn Reader::bytes(self : Reader, info : Int32) -> Json raise @moonjson.Refused {
         raise @moonjson.Bad(at=self.i - 1, why="a chunk is not a byte string")
       }
       let length = self.arg(head & 0x1F)
-      out.write_bytes(self.take(length))
+      out.write_bytesview(self.take(length))
     }
     self.i += 1
   } else {
     let length = self.arg(info)
-    out.write_bytes(self.take(length))
+    out.write_bytesview(self.take(length))
   }
   Json::object({ "$bytes": @base16.encode(out.to_bytes()[:]) })
 }
@@ -193,12 +193,12 @@ fn Reader::text(self : Reader, info : Int32) -> Json raise @moonjson.Refused {
         raise @moonjson.Bad(at=self.i - 1, why="a chunk is not a text string")
       }
       let length = self.arg(head & 0x1F)
-      chunks.write_bytes(self.take(length))
+      chunks.write_bytesview(self.take(length))
     }
     self.i += 1
   } else {
     let length = self.arg(info)
-    chunks.write_bytes(self.take(length))
+    chunks.write_bytesview(self.take(length))
   }
   let text = @utf8.decode(chunks.to_bytes()) catch {
     _ => raise @moonjson.Bad(at=self.i, why="a text string that is not UTF-8")

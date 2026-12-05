@@ -31,7 +31,7 @@ fn write_string(buf : Buffer, s : String) -> Unit {
     buf.write_byte(0x0A)
     buf.write_int_le(len)
   }
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -39,7 +39,7 @@ fn write_string(buf : Buffer, s : String) -> Unit {
 fn write_key(buf : Buffer, s : String) -> Unit {
   let bytes = @utf8.encode(s[:])
   buf.write_int_le(bytes.length())
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
 }
 
 ///|
@@ -90,7 +90,7 @@ fn write_marker(
         buf.write_byte(0x0D)
         buf.write_int_le(len)
       }
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$undefined") is Some(True) {

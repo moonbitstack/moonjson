@@ -27,7 +27,7 @@ fn body(
     element(inner, name, held, policy)
   }
   buf.write_int_le(inner.length() + 5)
-  buf.write_bytes(inner.to_bytes()[:])
+  buf.write_bytesview(inner.to_bytes()[:])
   buf.write_byte(0)
 }
 
@@ -41,7 +41,7 @@ fn cstring(buf : Buffer, text : String) -> Unit {
 fn text(buf : Buffer, s : StringView) -> Unit {
   let bytes = @utf8.encode(s)
   buf.write_int_le(bytes.length() + 1)
-  buf.write_bytes(bytes[:])
+  buf.write_bytesview(bytes[:])
   buf.write_byte(0)
 }
 
@@ -81,7 +81,7 @@ fn element(
         element(inner, i.to_string(), item, policy)
       }
       buf.write_int_le(inner.length() + 5)
-      buf.write_bytes(inner.to_bytes()[:])
+      buf.write_bytesview(inner.to_bytes()[:])
       buf.write_byte(0)
     }
     Object(members) =>
@@ -114,7 +114,7 @@ fn marked(
       }
       buf.write_byte(0x07)
       cstring(buf, name)
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$bytes") is Some(String(hex)) {
@@ -125,7 +125,7 @@ fn marked(
       cstring(buf, name)
       buf.write_int_le(bytes.length())
       buf.write_byte(0)
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$binary") is Some(Object(detail)) {
@@ -145,7 +145,7 @@ fn marked(
       cstring(buf, name)
       buf.write_int_le(bytes.length())
       buf.write_byte(kind.to_byte())
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$date") is Some(Number(n, ..)) && n == @double.trunc(n) {
@@ -182,7 +182,7 @@ fn marked(
       }
       buf.write_byte(0x13)
       cstring(buf, name)
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$undefined") is Some(True) {
@@ -230,7 +230,7 @@ fn marked(
       buf.write_byte(0x0C)
       cstring(buf, name)
       text(buf, ns[:])
-      buf.write_bytes(bytes[:])
+      buf.write_bytesview(bytes[:])
       return true
     }
     if members.get("$regex") is Some(String(pattern)) {
@@ -256,7 +256,7 @@ fn marked(
       buf.write_byte(0x0F)
       cstring(buf, name)
       buf.write_int_le(payload.length() + 4)
-      buf.write_bytes(payload.to_bytes()[:])
+      buf.write_bytesview(payload.to_bytes()[:])
       return true
     }
   }

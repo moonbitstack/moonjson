@@ -1,6 +1,6 @@
 name = "moonbitstack/moonjson"
 
-version = "0.5.2"
+version = "0.5.3"
 
 readme = "README.md"
 
@@ -57,7 +57,7 @@ keywords = [
 description = "JSON, its dialects and its binary encodings for MoonBit."
 
 import {
-  "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/moonbase@0.5.3",
   "moonbitstack/moonucd@0.2.2",
 }
 

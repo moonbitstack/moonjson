@@ -7,17 +7,67 @@ import {
 }
 
 // Values
+pub fn as_array(@json.Json) -> Array[@json.Json]?
+
+pub fn as_bool(@json.Json) -> Bool?
+
+pub fn as_double(@json.Json) -> Double?
+
+pub fn as_int(@json.Json) -> Int32?
+
+pub fn as_int64(@json.Json) -> Int64?
+
+pub fn as_object(@json.Json) -> Map[String, @json.Json]?
+
+pub fn as_string(@json.Json) -> String?
+
 pub let commented : Flavor
+
+pub fn dig(@json.Json, ArrayView[String]) -> @json.Json?
 
 pub fn dump(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool) -> Bytes
 
 pub fn dumps(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool) -> String
+
+pub fn field(@json.Json, String) -> @json.Json?
+
+pub fn get_array(@json.Json, String) -> Array[@json.Json]?
+
+pub fn get_bool(@json.Json, String) -> Bool?
+
+pub fn get_double(@json.Json, String) -> Double?
+
+pub fn get_int(@json.Json, String) -> Int32?
+
+pub fn get_int64(@json.Json, String) -> Int64?
+
+pub fn get_object(@json.Json, String) -> Map[String, @json.Json]?
+
+pub fn get_string(@json.Json, String) -> String?
+
+pub fn index(@json.Json, Int32) -> @json.Json?
 
 pub fn load(BytesView, Flavor, bom? : Bool) -> @json.Json raise Refused
 
 pub fn loads(StringView, Flavor) -> @json.Json raise Refused
 
 pub let relaxed : Flavor
+
+pub fn require_array(@json.Json, String) -> Array[@json.Json] raise Refused
+
+pub fn require_bool(@json.Json, String) -> Bool raise Refused
+
+pub fn require_double(@json.Json, String) -> Double raise Refused
+
+pub fn require_field(@json.Json, String) -> @json.Json raise Refused
+
+pub fn require_int(@json.Json, String) -> Int32 raise Refused
+
+pub fn require_int64(@json.Json, String) -> Int64 raise Refused
+
+pub fn require_object(@json.Json, String) -> Map[String, @json.Json] raise Refused
+
+pub fn require_string(@json.Json, String) -> String raise Refused
 
 pub let strict : Flavor
 

@@ -267,6 +267,10 @@ assert_eq(@json.dumps(Json::array(query.select(shelf))), "[\"A\",\"B\",\"C\"]")
 `match` and `search` take I-Regexp (RFC 9485), including `\p{…}` for the Unicode
 general categories; a pattern that is not one is refused before it runs.
 
+## Typed extraction lens
+
+`moonjson` exports typed lens helpers directly on `@moonjson` — `field`, `index`, `dig`, `as_string`, `as_int`, `as_bool`, `get_string`, `get_int`, `require_string`, and siblings — so callers can read nested JSON fields without hand-writing `match` chains.
+
 ## Failures
 
 Reading raises `Refused`, which says what went wrong and where — offset, line

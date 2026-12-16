@@ -4,6 +4,7 @@ package "moonbitstack/moonjson"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonknob",
 }
 
 // Values
@@ -151,6 +152,8 @@ pub(all) struct Flavor {
 pub fn Flavor::equal(Self, Self) -> Bool
 pub fn Flavor::new(comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates) -> Self
 pub fn Flavor::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn Flavor::resolve(flavor? : Self, comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 pub fn Flavor::to_repr(Self) -> @debug.Repr
 
 // Type aliases

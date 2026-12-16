@@ -147,3 +147,65 @@ pub fn Flavor::new(
     duplicates,
   }
 }
+
+///|
+/// Resolve a base `Flavor` against flat overrides using `@moonknob.Merge`
+/// (`preset < flavor < flat overrides`, flipped by `wins=Base`).
+#callsite(autofill(loc))
+pub fn Flavor::resolve(
+  flavor~ : Flavor = strict,
+  comments? : Bool,
+  trailing_commas? : Bool,
+  unquoted_keys? : Bool,
+  single_quotes? : Bool,
+  extra_numbers? : Bool,
+  extra_escapes? : Bool,
+  extra_space? : Bool,
+  depth? : Int32,
+  surrogates? : Bool,
+  duplicates? : Duplicates,
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[Flavor] = Ignore,
+  loc~ : SourceLoc,
+) -> Flavor {
+  let merge = @moonknob.Merge::new(wins)
+  let merged : Flavor = {
+    comments: merge.pick("comments", flavor.comments, comments),
+    trailing_commas: merge.pick(
+      "trailing_commas",
+      flavor.trailing_commas,
+      trailing_commas,
+    ),
+    unquoted_keys: merge.pick(
+      "unquoted_keys",
+      flavor.unquoted_keys,
+      unquoted_keys,
+    ),
+    single_quotes: merge.pick(
+      "single_quotes",
+      flavor.single_quotes,
+      single_quotes,
+    ),
+    extra_numbers: merge.pick(
+      "extra_numbers",
+      flavor.extra_numbers,
+      extra_numbers,
+    ),
+    extra_escapes: merge.pick(
+      "extra_escapes",
+      flavor.extra_escapes,
+      extra_escapes,
+    ),
+    extra_space: merge.pick("extra_space", flavor.extra_space, extra_space),
+    depth: merge.pick("depth", flavor.depth, depth),
+    surrogates: merge.pick("surrogates", flavor.surrogates, surrogates),
+    duplicates: merge.pick("duplicates", flavor.duplicates, duplicates),
+  }
+  merge.settle(
+    clash,
+    flavor,
+    merged,
+    "Flavor::resolve: flavor and arguments",
+    loc~,
+  )
+}

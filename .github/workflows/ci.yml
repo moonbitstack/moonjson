@@ -98,3 +98,58 @@ jobs:
         run: |
           python3 scripts/gen_api.py
           git diff --exit-code docs/api.html
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: interoperability with reference implementations
+        run: |
+          moon update
+          python3 -m pip install --quiet cbor2 msgpack pymongo json5 hjson
+          python3 scripts/interop.py
+
+  bench-size:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: moon bench and wasm size gate
+        run: |
+          moon update
+          moon bench --target native
+          moon build --target wasm --release
+          moon build --target wasm-gc --release
+          python3 - <<'PY'
+          import pathlib, sys
+          limit = 524288  # 512 KiB
+          for target in ("wasm", "wasm-gc"):
+              wasms = sorted(pathlib.Path(f"_build/{target}/release/build").rglob("*.wasm"))
+              assert wasms, f"no .wasm produced for {target}"
+              for w in wasms:
+                  sz = w.stat().st_size
+                  print(f"{target}: {w.name} = {sz} bytes (limit {limit})")
+                  if sz > limit:
+                      sys.exit(f"{target} artifact {w} exceeded {limit} bytes: {sz}")
+          PY

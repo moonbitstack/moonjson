@@ -12,11 +12,13 @@ import {
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/double",
   "moonbitlang/core/string",
+  "moonbitstack/moonknob",
 }
 
 // The documentation's numbers, asserted: the whole family is the subject, so
 // the test is here rather than in any one dialect.
 import {
+  "moonbitlang/core/bench",
   "moonbitstack/moonjson/cbor",
   "moonbitstack/moonjson/json",
   "moonbitstack/moonjson/json5",

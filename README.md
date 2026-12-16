@@ -315,6 +315,10 @@ written back out, and any value put in its place would be a guess.
 moon add moonbitstack/moonjson
 ```
 
+## Conformance
+
+All passes: JSONTestSuite corpus and bidirectional differential interoperability against reference implementations (`cbor2`, `msgpack`, `pymongo` BSON, `json5`, `hjson` via `scripts/interop.py`, enforced in CI `conformance` job).
+
 ## Licence
 
 Apache-2.0.

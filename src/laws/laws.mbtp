@@ -1,0 +1,3 @@
+predicate valid_nest_depth(depth : Int) {
+  depth >= 0 && depth <= 1024
+}

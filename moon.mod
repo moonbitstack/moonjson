@@ -1,6 +1,6 @@
 name = "moonbitstack/moonjson"
 
-version = "0.5.5"
+version = "0.6.0"
 
 readme = "README.md"
 
@@ -51,7 +51,9 @@ keywords = [
   "parser",
   "serialization",
   "streaming",
-  "moonbit",
+  "serde-json",
+  "simdjson",
+  "yyjson",
 ]
 
 description = "JSON, its dialects and its binary encodings for MoonBit."

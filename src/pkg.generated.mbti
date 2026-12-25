@@ -32,17 +32,33 @@ pub fn dumps(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool) -> String
 
 pub fn field(@json.Json, String) -> @json.Json?
 
+pub fn get_arr(@json.Json, String) -> Array[@json.Json]?
+
 pub fn get_array(@json.Json, String) -> Array[@json.Json]?
 
 pub fn get_bool(@json.Json, String) -> Bool?
 
+pub fn get_bool_or(@json.Json, String, Bool) -> Bool
+
 pub fn get_double(@json.Json, String) -> Double?
+
+pub fn get_double_or(@json.Json, String, Double) -> Double
 
 pub fn get_int(@json.Json, String) -> Int32?
 
 pub fn get_int64(@json.Json, String) -> Int64?
 
+pub fn get_int64_or(@json.Json, String, Int64) -> Int64
+
+pub fn get_int_or(@json.Json, String, Int32) -> Int32
+
+pub fn get_obj(@json.Json, String) -> Map[String, @json.Json]?
+
 pub fn get_object(@json.Json, String) -> Map[String, @json.Json]?
+
+pub fn get_str(@json.Json, String) -> String?
+
+pub fn get_str_or(@json.Json, String, String) -> String
 
 pub fn get_string(@json.Json, String) -> String?
 
@@ -53,6 +69,20 @@ pub fn load(BytesView, Flavor, bom? : Bool) -> @json.Json raise Refused
 pub fn loads(StringView, Flavor) -> @json.Json raise Refused
 
 pub let relaxed : Flavor
+
+pub fn req_arr(@json.Json, String) -> Array[@json.Json] raise Refused
+
+pub fn req_bool(@json.Json, String) -> Bool raise Refused
+
+pub fn req_double(@json.Json, String) -> Double raise Refused
+
+pub fn req_int(@json.Json, String) -> Int32 raise Refused
+
+pub fn req_int64(@json.Json, String) -> Int64 raise Refused
+
+pub fn req_obj(@json.Json, String) -> Map[String, @json.Json] raise Refused
+
+pub fn req_str(@json.Json, String) -> String raise Refused
 
 pub fn require_array(@json.Json, String) -> Array[@json.Json] raise Refused
 

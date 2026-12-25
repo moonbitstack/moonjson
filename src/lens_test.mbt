@@ -82,4 +82,27 @@ test "lens require_* extractors succeed or raise typed Refused" {
     _ => false
   }
   assert_true(bad_type)
+
+  // Concise aliases and default-fallback extractors
+  assert_eq(@moonjson.get_str(doc, "name"), Some("moon"))
+  assert_eq(@moonjson.get_arr(doc, "items").map(xs => xs.length()), Some(1))
+  assert_eq(
+    @moonjson.get_obj(doc, "meta").map(m => m.contains("a")),
+    Some(true),
+  )
+  assert_eq(@moonjson.get_str_or(doc, "name", "fb"), "moon")
+  assert_eq(@moonjson.get_str_or(doc, "absent", "fb"), "fb")
+  assert_eq(@moonjson.get_int_or(doc, "count", 99), 3)
+  assert_eq(@moonjson.get_int_or(doc, "absent", 99), 99)
+  assert_eq(@moonjson.get_int64_or(doc, "total", 0L), 10000000000L)
+  assert_eq(@moonjson.get_double_or(doc, "ratio", 1.0), 0.25)
+  assert_eq(@moonjson.get_bool_or(doc, "ok", true), false)
+  assert_eq(@moonjson.get_bool_or(doc, "absent", true), true)
+  assert_eq(@moonjson.req_str(doc, "name"), "moon")
+  assert_eq(@moonjson.req_int(doc, "count"), 3)
+  assert_eq(@moonjson.req_int64(doc, "total"), 10000000000L)
+  assert_eq(@moonjson.req_double(doc, "ratio"), 0.25)
+  assert_eq(@moonjson.req_bool(doc, "ok"), false)
+  assert_eq(@moonjson.req_arr(doc, "items").length(), 1)
+  assert_eq(@moonjson.req_obj(doc, "meta").contains("a"), true)
 }

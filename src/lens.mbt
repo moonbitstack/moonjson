@@ -246,3 +246,93 @@ pub fn require_object(
     None => raise Bad(at=0, why="expected object for field: " + key)
   }
 }
+
+///|
+/// Concise alias for [`get_string`].
+pub fn get_str(v : Json, key : String) -> String? {
+  get_string(v, key)
+}
+
+///|
+/// Concise alias for [`get_array`].
+pub fn get_arr(v : Json, key : String) -> Array[Json]? {
+  get_array(v, key)
+}
+
+///|
+/// Concise alias for [`get_object`].
+pub fn get_obj(v : Json, key : String) -> Map[String, Json]? {
+  get_object(v, key)
+}
+
+///|
+/// Look up `key` as a `String`, returning `default` when absent or of another type.
+pub fn get_str_or(v : Json, key : String, default : String) -> String {
+  get_string(v, key).unwrap_or(default)
+}
+
+///|
+/// Look up `key` as an `Int32`, returning `default` when absent or of another type.
+pub fn get_int_or(v : Json, key : String, default : Int32) -> Int32 {
+  get_int(v, key).unwrap_or(default)
+}
+
+///|
+/// Look up `key` as an `Int64`, returning `default` when absent or of another type.
+pub fn get_int64_or(v : Json, key : String, default : Int64) -> Int64 {
+  get_int64(v, key).unwrap_or(default)
+}
+
+///|
+/// Look up `key` as a `Double`, returning `default` when absent or of another type.
+pub fn get_double_or(v : Json, key : String, default : Double) -> Double {
+  get_double(v, key).unwrap_or(default)
+}
+
+///|
+/// Look up `key` as a `Bool`, returning `default` when absent or of another type.
+pub fn get_bool_or(v : Json, key : String, default : Bool) -> Bool {
+  get_bool(v, key).unwrap_or(default)
+}
+
+///|
+/// Concise alias for [`require_string`].
+pub fn req_str(v : Json, key : String) -> String raise Refused {
+  require_string(v, key)
+}
+
+///|
+/// Concise alias for [`require_int`].
+pub fn req_int(v : Json, key : String) -> Int32 raise Refused {
+  require_int(v, key)
+}
+
+///|
+/// Concise alias for [`require_int64`].
+pub fn req_int64(v : Json, key : String) -> Int64 raise Refused {
+  require_int64(v, key)
+}
+
+///|
+/// Concise alias for [`require_double`].
+pub fn req_double(v : Json, key : String) -> Double raise Refused {
+  require_double(v, key)
+}
+
+///|
+/// Concise alias for [`require_bool`].
+pub fn req_bool(v : Json, key : String) -> Bool raise Refused {
+  require_bool(v, key)
+}
+
+///|
+/// Concise alias for [`require_array`].
+pub fn req_arr(v : Json, key : String) -> Array[Json] raise Refused {
+  require_array(v, key)
+}
+
+///|
+/// Concise alias for [`require_object`].
+pub fn req_obj(v : Json, key : String) -> Map[String, Json] raise Refused {
+  require_object(v, key)
+}

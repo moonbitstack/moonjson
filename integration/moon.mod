@@ -7,8 +7,8 @@ license = "Apache-2.0"
 description = "Interoperability bench for moonjson: not published, and not part of the library."
 
 import {
-  "moonbitstack/moonjson@0.5.1",
-  "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/moonjson@0.7.0",
+  "moonbitstack/moonbase@0.9.0",
   "moonbitlang/x@0.5.7",
 }
 

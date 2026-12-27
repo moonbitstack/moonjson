@@ -18,6 +18,8 @@ pub fn matches(StringView, StringView) -> Bool raise @moonjson.Refused
 
 pub fn select(@json.Json, StringView) -> Array[@json.Json] raise @moonjson.Refused
 
+pub fn select_located(@json.Json, StringView) -> Array[(String, @json.Json)] raise @moonjson.Refused
+
 // Errors
 
 // Types and methods
@@ -44,6 +46,7 @@ pub(all) struct Path {
   segments : Array[Segment]
 }
 pub fn Path::select(Self, @json.Json) -> Array[@json.Json]
+pub fn Path::select_located(Self, @json.Json) -> Array[(String, @json.Json)]
 
 pub(all) enum Segment {
   Child(Array[Selector])

@@ -58,7 +58,7 @@ test "comments and trailing commas, and no more" {
 /// anything.
 test "strict JSON refuses what this accepts" {
   for text in ["[1] // after", "[1,2,]", "{\"a\":1,}", "/* c */ [1]"] {
-    try @moonjson.loads(text[:], @moonjson.strict) |> ignore catch {
+    try @moonjson.loads(text[:]) |> ignore catch {
       _ => ()
     } noraise {
       _ => fail("strict JSON accepted \{text}")

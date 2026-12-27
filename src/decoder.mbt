@@ -49,7 +49,7 @@ pub fn Decoder::new(text : StringView, flavor : Flavor) -> Decoder {
 /// [`offset`](Decoder::offset) is the end of the value and a caller can resume
 /// there with its own rule.
 pub fn Decoder::read(self : Decoder) -> Json? raise Refused {
-  let reader = { src: self.text, flavor: self.flavor, i: self.offset, }
+  let reader = { src: self.text, flavor: self.flavor, i: self.offset, keys: 0, }
   reader.space()
   if reader.i >= self.text.length() {
     self.offset = reader.i
@@ -76,7 +76,7 @@ pub fn Decoder::count(self : Decoder) -> Int32 {
 ///|
 /// Whether nothing but whitespace is left.
 pub fn Decoder::is_done(self : Decoder) -> Bool raise Refused {
-  let reader = { src: self.text, flavor: self.flavor, i: self.offset, }
+  let reader = { src: self.text, flavor: self.flavor, i: self.offset, keys: 0, }
   reader.space()
   reader.i >= self.text.length()
 }

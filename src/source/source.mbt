@@ -51,7 +51,7 @@ pub fn Source::read(self : Source) -> Json? raise @moonjson.Refused {
     self.offset = end + 1
     if !line.is_blank() {
       self.count += 1
-      return Some(@moonjson.loads(line, @moonjson.strict))
+      return Some(@moonjson.loads(line))
     }
   }
   None

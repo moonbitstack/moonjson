@@ -1,0 +1,53 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonjson/ext"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn from_json(@json.Json, codec? : &ExtensionCodec) -> ExtValue
+
+pub fn to_json(ExtValue, codec? : &ExtensionCodec) -> @json.Json
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct DefaultCodec {
+  dummy : Unit
+}
+pub fn DefaultCodec::equal(Self, Self) -> Bool
+pub fn DefaultCodec::new() -> Self
+pub fn DefaultCodec::not_equal(Self, Self) -> Bool
+pub fn DefaultCodec::to_repr(Self) -> @debug.Repr
+pub impl ExtensionCodec for DefaultCodec
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ExtValue {
+  Null
+  Bool(Bool)
+  Int64(Int64)
+  UInt64(UInt64)
+  Double(Double)
+  Decimal(String)
+  String(String)
+  Bytes(Bytes)
+  Array(Array[ExtValue])
+  Object(Array[(String, ExtValue)])
+  Timestamp(Int64)
+  ObjectId(String)
+  Tagged(UInt64, ExtValue)
+}
+pub fn ExtValue::equal(Self, Self) -> Bool
+pub fn ExtValue::not_equal(Self, Self) -> Bool
+pub fn ExtValue::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits
+pub(open) trait ExtensionCodec {
+  fn encode_ext(Self, UInt64, ExtValue) -> @json.Json?
+  fn decode_ext(Self, @json.Json) -> (UInt64, ExtValue)?
+}

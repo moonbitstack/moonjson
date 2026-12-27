@@ -7,7 +7,6 @@ test "lens primitive and container extractors handle valid and invalid inputs" {
     (
       #|{"s":"ok","i":42,"f":3.5,"big":9000000000,"b":true,"n":null,"arr":[10,20],"obj":{"k":"v"}}
     ),
-    @moonjson.strict,
   )
   assert_eq(@moonjson.get_string(doc, "s"), Some("ok"))
   assert_eq(@moonjson.get_int(doc, "i"), Some(42))
@@ -46,7 +45,6 @@ test "lens require_* extractors succeed or raise typed Refused" {
     (
       #|{"name":"moon","count":3,"total":10000000000,"ratio":0.25,"ok":false,"items":[1],"meta":{"a":1}}
     ),
-    @moonjson.strict,
   )
   assert_eq(@moonjson.require_string(doc, "name"), "moon")
   assert_eq(@moonjson.require_int(doc, "count"), 3)

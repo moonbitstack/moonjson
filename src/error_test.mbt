@@ -6,9 +6,7 @@
 /// that is how an editor counts and a message a person cannot find in their
 /// file is half a message.
 test "the message names the line and the column" {
-  let refused = try
-    @moonjson.loads("{\n  \"a\": 1,\n}"[:], @moonjson.strict)
-  catch {
+  let refused = try @moonjson.loads("{\n  \"a\": 1,\n}"[:]) catch {
     error => error
   } noraise {
     _ => fail("a trailing comma was accepted")
@@ -20,7 +18,7 @@ test "the message names the line and the column" {
 /// The first thing wrong with the document is the thing named — the comma
 /// before the bracket, not something further along.
 test "a trailing comma is refused where the bracket is" {
-  let refused = try @moonjson.loads("{\"a\":1,}"[:], @moonjson.strict) catch {
+  let refused = try @moonjson.loads("{\"a\":1,}"[:]) catch {
     error => error
   } noraise {
     _ => fail("a trailing comma was accepted")
@@ -32,9 +30,7 @@ test "a trailing comma is refused where the bracket is" {
 /// A comment is not part of JSON, so the solidus begins a second value, and
 /// the message says which line that second value is on.
 test "a comment is a second value, and says where" {
-  let refused = try
-    @moonjson.loads("{\"a\":1} //x"[:], @moonjson.strict)
-  catch {
+  let refused = try @moonjson.loads("{\"a\":1} //x"[:]) catch {
     error => error
   } noraise {
     _ => fail("a comment was accepted")
@@ -47,7 +43,7 @@ test "a comment is a second value, and says where" {
 
 ///|
 test "a document that ends inside a value says so" {
-  let refused = try @moonjson.loads("{\"a\":"[:], @moonjson.strict) catch {
+  let refused = try @moonjson.loads("{\"a\":"[:]) catch {
     error => error
   } noraise {
     _ => fail("an unfinished object was accepted")
@@ -62,7 +58,7 @@ test "a document that ends inside a value says so" {
 /// A character that would end the quoting is escaped, so the message stays
 /// readable instead of turning into three quotes in a row.
 test "a quote in the message is escaped" {
-  let refused = try @moonjson.loads("'x'"[:], @moonjson.strict) catch {
+  let refused = try @moonjson.loads("'x'"[:]) catch {
     error => error
   } noraise {
     _ => fail("a single-quoted string was accepted")
@@ -133,9 +129,7 @@ test "every refusal has a message" {
 ///|
 /// The sentence the guide prints, so the page and the library cannot drift.
 test "the guide's example prints this sentence" {
-  let refused = try
-    @moonjson.loads("{\n  \"a\": 1,\n  \"b\": ?\n}"[:], @moonjson.strict)
-  catch {
+  let refused = try @moonjson.loads("{\n  \"a\": 1,\n  \"b\": ?\n}"[:]) catch {
     error => error
   } noraise {
     _ => fail("a question mark was accepted as a value")

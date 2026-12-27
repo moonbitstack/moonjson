@@ -1,6 +1,6 @@
 name = "moonbitstack/moonjson"
 
-version = "0.7.0"
+version = "0.8.0"
 
 readme = "README.md"
 
@@ -54,14 +54,22 @@ keywords = [
   "serde-json",
   "simdjson",
   "yyjson",
+  "edn",
+  "clojure",
+  "json-seq",
+  "rfc7464",
+  "tape",
+  "partial-json",
+  "llm",
+  "repair",
 ]
 
 description = "JSON, its dialects and its binary encodings for MoonBit."
 
 import {
-  "moonbitstack/moonbase@0.8.0",
-  "moonbitstack/moonknob@0.4.0",
-  "moonbitstack/moonucd@0.3.0",
+  "moonbitstack/moonbase@0.9.0",
+  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonucd@0.4.0",
 }
 
 source = "src"

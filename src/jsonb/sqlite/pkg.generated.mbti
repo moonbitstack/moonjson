@@ -20,9 +20,11 @@ pub let policy : Policy
 #derive(Eq, @debug.Debug)
 pub(all) struct Policy {
   depth : Int32
+  max_bytes : Int32
+  max_items : Int32
 }
 pub fn Policy::equal(Self, Self) -> Bool
-pub fn Policy::new(depth? : Int32) -> Self
+pub fn Policy::new(depth? : Int32, max_bytes? : Int32, max_items? : Int32) -> Self
 pub fn Policy::not_equal(Self, Self) -> Bool
 pub fn Policy::to_repr(Self) -> @debug.Repr
 

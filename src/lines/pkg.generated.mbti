@@ -18,6 +18,27 @@ pub fn loads_all(StringView, flavor? : @moonjson.Flavor) -> Array[@json.Json] ra
 // Errors
 
 // Types and methods
+pub struct LineReader {
+  src : StringView
+  flavor : @moonjson.Flavor
+  mut pos : Int32
+  mut line_no : Int32
+}
+pub fn LineReader::line(Self) -> Int32
+pub fn LineReader::new(StringView, flavor? : @moonjson.Flavor) -> Self
+pub fn LineReader::next(Self) -> @json.Json? raise @moonjson.Refused
+
+pub struct LineWriter {
+  buf : StringBuilder
+  ascii : Bool
+  sort : Bool
+  mut count : Int32
+}
+pub fn LineWriter::count(Self) -> Int32
+pub fn LineWriter::new(ascii? : Bool, sort? : Bool) -> Self
+pub fn LineWriter::to_bytes(Self) -> Bytes
+pub fn LineWriter::to_string(Self) -> String
+pub fn LineWriter::write(Self, @json.Json) -> Unit
 
 // Type aliases
 

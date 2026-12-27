@@ -8,5 +8,9 @@ import {
 }
 
 import {
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
   "moonbitlang/core/double",
 } for "test"

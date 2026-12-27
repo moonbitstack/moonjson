@@ -4,7 +4,13 @@ package "moonbitstack/moonjson/laws"
 // Values
 pub fn clamp_nest_depth(Int32) -> Int32
 
+pub fn jcs_order_antisym(Int32, Int32) -> Bool
+
+pub fn pointer_escape_len_mono(Int32, Int32) -> Int32
+
 pub fn remaining_input_bytes(Int32, Int32) -> Int32
+
+pub fn repair_close_bounded(Int32, Int32) -> Int32
 
 pub fn valid_array_index(Int32, Int32) -> Bool
 

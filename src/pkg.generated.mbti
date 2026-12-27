@@ -64,9 +64,9 @@ pub fn get_string(@json.Json, String) -> String?
 
 pub fn index(@json.Json, Int32) -> @json.Json?
 
-pub fn load(BytesView, Flavor, bom? : Bool) -> @json.Json raise Refused
+pub fn load(BytesView, flavor? : Flavor, bom? : Bool) -> @json.Json raise Refused
 
-pub fn loads(StringView, Flavor) -> @json.Json raise Refused
+pub fn loads(StringView, flavor? : Flavor) -> @json.Json raise Refused
 
 pub let relaxed : Flavor
 
@@ -113,6 +113,7 @@ pub(all) suberror Refused {
   TooDeep(At)
   BadUtf8(At)
   Repeated(At, String)
+  Exceeded(At, String)
   Short(at~ : Int32)
   Extra(at~ : Int32)
   Bad(at~ : Int32, why~ : String)
@@ -178,12 +179,15 @@ pub(all) struct Flavor {
   depth : Int32
   surrogates : Bool
   duplicates : Duplicates
+  max_bytes : Int32
+  max_string_bytes : Int32
+  max_keys : Int32
 }
 pub fn Flavor::equal(Self, Self) -> Bool
-pub fn Flavor::new(comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates) -> Self
+pub fn Flavor::new(comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates, max_bytes? : Int32, max_string_bytes? : Int32, max_keys? : Int32) -> Self
 pub fn Flavor::not_equal(Self, Self) -> Bool
 #callsite(autofill(loc))
-pub fn Flavor::resolve(flavor? : Self, comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub fn Flavor::resolve(flavor? : Self, comments? : Bool, trailing_commas? : Bool, unquoted_keys? : Bool, single_quotes? : Bool, extra_numbers? : Bool, extra_escapes? : Bool, extra_space? : Bool, depth? : Int32, surrogates? : Bool, duplicates? : Duplicates, max_bytes? : Int32, max_string_bytes? : Int32, max_keys? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 pub fn Flavor::to_repr(Self) -> @debug.Repr
 
 // Type aliases

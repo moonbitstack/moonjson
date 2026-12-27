@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn diff(@json.Json, @json.Json) -> @json.Json
+
 pub fn merge(@json.Json, @json.Json) -> @json.Json
 
 // Errors

@@ -1,0 +1,84 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonjson/event"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
+}
+
+// Values
+pub fn from_json(@json.Json) -> Array[Event]
+
+pub fn to_json(ArrayView[Event]) -> @json.Json raise @moonjson.Refused
+
+// Errors
+
+// Types and methods
+pub struct ChunkParser {
+  buf : @buffer.Buffer
+  flavor : @moonjson.Flavor
+}
+pub fn ChunkParser::feed(Self, BytesView) -> Array[Event]
+pub fn ChunkParser::finish(Self) -> Array[Event] raise @moonjson.Refused
+pub fn ChunkParser::new(flavor? : @moonjson.Flavor) -> Self
+pub fn ChunkParser::to_json(Self) -> @json.Json raise @moonjson.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Event {
+  ObjectStart
+  ObjectEnd
+  ArrayStart
+  ArrayEnd
+  Key(String)
+  String(String)
+  Number(Double, String?)
+  Bool(Bool)
+  Null
+}
+pub fn Event::equal(Self, Self) -> Bool
+pub fn Event::not_equal(Self, Self) -> Bool
+pub fn Event::to_repr(Self) -> @debug.Repr
+
+pub struct PullReader {
+  events : Array[Event]
+  mut idx : Int32
+}
+pub fn PullReader::collect(Self) -> Array[Event]
+pub fn PullReader::from_string(StringView, flavor? : @moonjson.Flavor) -> Self raise @moonjson.Refused
+pub fn PullReader::new(BytesView, flavor? : @moonjson.Flavor) -> Self raise @moonjson.Refused
+pub fn PullReader::next(Self) -> Event?
+
+#derive(Eq, @debug.Debug)
+pub struct Tape {
+  entries : Array[TapeEntry]
+}
+pub fn Tape::at_pointer(Self, StringView) -> @json.Json raise @moonjson.Refused
+pub fn Tape::build(BytesView, flavor? : @moonjson.Flavor) -> Self raise @moonjson.Refused
+pub fn Tape::equal(Self, Self) -> Bool
+pub fn Tape::from_events(ArrayView[Event]) -> Self
+pub fn Tape::length(Self) -> Int32
+pub fn Tape::not_equal(Self, Self) -> Bool
+pub fn Tape::to_json(Self) -> @json.Json raise @moonjson.Refused
+pub fn Tape::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TapeEntry {
+  ObjectStart(Int32)
+  ObjectEnd(Int32)
+  ArrayStart(Int32)
+  ArrayEnd(Int32)
+  Key(String)
+  String(String)
+  Number(Double, String?)
+  Bool(Bool)
+  Null
+}
+pub fn TapeEntry::equal(Self, Self) -> Bool
+pub fn TapeEntry::not_equal(Self, Self) -> Bool
+pub fn TapeEntry::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

@@ -13,5 +13,6 @@
 import {
   "moonbitstack/moonjson",
   "moonbitstack/moonjson/json",
+  "moonbitstack/moonknob",
   "moonbitlang/core/encoding/utf8",
 }

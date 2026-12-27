@@ -53,7 +53,7 @@ pub fn loads(
   input : StringView,
   flavor~ : @moonjson.Flavor = @moonjson.strict,
 ) -> Array[Operation] raise @moonjson.Refused {
-  let tree = @moonjson.loads(input, flavor)
+  let tree = @moonjson.loads(input, flavor~)
   operations(tree)
 }
 
@@ -64,7 +64,7 @@ pub fn load(
   flavor~ : @moonjson.Flavor = @moonjson.strict,
   bom~ : Bool = true,
 ) -> Array[Operation] raise @moonjson.Refused {
-  let tree = @moonjson.load(input, flavor, bom~)
+  let tree = @moonjson.load(input, flavor~, bom~)
   operations(tree)
 }
 

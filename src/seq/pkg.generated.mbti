@@ -1,0 +1,46 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonjson/seq"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
+}
+
+// Values
+pub fn dump_all(ArrayView[@json.Json], ascii? : Bool, sort? : Bool) -> Bytes
+
+pub fn dumps_all(ArrayView[@json.Json], ascii? : Bool, sort? : Bool) -> String
+
+pub fn load_all(BytesView, flavor? : @moonjson.Flavor) -> Array[Result[@json.Json, @moonjson.Refused]]
+
+pub fn loads_all(StringView, flavor? : @moonjson.Flavor) -> Array[Result[@json.Json, @moonjson.Refused]]
+
+// Errors
+
+// Types and methods
+pub struct SeqReader {
+  src : BytesView
+  flavor : @moonjson.Flavor
+  mut pos : Int32
+  mut skipped : Int32
+}
+pub fn SeqReader::new(BytesView, flavor? : @moonjson.Flavor) -> Self
+pub fn SeqReader::next(Self) -> Result[@json.Json, @moonjson.Refused]?
+pub fn SeqReader::skipped(Self) -> Int32
+
+pub struct SeqWriter {
+  buf : @buffer.Buffer
+  ascii : Bool
+  sort : Bool
+  mut count : Int32
+}
+pub fn SeqWriter::count(Self) -> Int32
+pub fn SeqWriter::new(ascii? : Bool, sort? : Bool) -> Self
+pub fn SeqWriter::to_bytes(Self) -> Bytes
+pub fn SeqWriter::to_string(Self) -> String
+pub fn SeqWriter::write(Self, @json.Json) -> Unit
+
+// Type aliases
+
+// Traits

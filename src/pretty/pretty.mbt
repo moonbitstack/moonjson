@@ -1,23 +1,10 @@
-// Pretty-printing JSON — configurable indentation, line endings, and a
-// text-to-text entry point:
-// https://docs.python.org/3/library/json.html#json.dumps  (indent, sort_keys)
-// https://docs.rs/serde_json/latest/serde_json/ser/struct.PrettyFormatter.html
-//
-// The core writer already writes an indented form; this package adds the knobs
-// a formatter wants — tabs instead of spaces, CRLF line endings — and the
-// text-to-text entry point a command-line tool needs, which is what
-// `python -m json.tool` does: read a document, write it back in the chosen
-// shape. It is a package of its own because the core's `dumps` signature is
-// depended on everywhere and must stay stable, and because a build that never
-// imports this one never compiles it.
+// Pretty-printing JSON — configurable indentation, line endings, width folding,
+// and a text-to-text entry point.
 // Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
 /// How to lay a document out.
-///
-/// The defaults are the ones a formatter is usually asked for — two spaces a
-/// level, LF line endings — and every field can be changed independently.
 #derive(Eq, Debug)
 pub(all) struct Format {
   /// Spaces per level. Zero writes the whole document on one line.
@@ -30,6 +17,8 @@ pub(all) struct Format {
   sort : Bool
   /// Escape everything above U+007F so the output is plain ASCII.
   ascii : Bool
+  /// Maximum line width for inline folding of short arrays/objects (`0` = off).
+  max_width : Int32
 }
 
 ///|
@@ -46,6 +35,7 @@ pub let pretty : Format = {
   crlf: false,
   sort: false,
   ascii: false,
+  max_width: 0,
 }
 
 ///|
@@ -56,41 +46,147 @@ pub fn Format::new(
   crlf~ : Bool = pretty.crlf,
   sort~ : Bool = pretty.sort,
   ascii~ : Bool = pretty.ascii,
+  max_width~ : Int32 = pretty.max_width,
 ) -> Format {
-  { indent, tabs, crlf, sort, ascii, }
+  { indent, tabs, crlf, sort, ascii, max_width, }
+}
+
+///|
+/// Resolve a base `Format` against flat overrides using `@moonknob.Merge`.
+#callsite(autofill(loc))
+pub fn Format::resolve(
+  style~ : Format = pretty,
+  indent? : Int32,
+  tabs? : Bool,
+  crlf? : Bool,
+  sort? : Bool,
+  ascii? : Bool,
+  max_width? : Int32,
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[Format] = Ignore,
+  loc~ : SourceLoc,
+) -> Format {
+  let merge = @moonknob.Merge::new(wins)
+  let merged : Format = {
+    indent: merge.pick("indent", style.indent, indent),
+    tabs: merge.pick("tabs", style.tabs, tabs),
+    crlf: merge.pick("crlf", style.crlf, crlf),
+    sort: merge.pick("sort", style.sort, sort),
+    ascii: merge.pick("ascii", style.ascii, ascii),
+    max_width: merge.pick("max_width", style.max_width, max_width),
+  }
+  merge.settle(clash, style, merged, "Format::resolve: style and args", loc~)
 }
 
 ///|
 /// Write a tree in the chosen shape.
-///
-/// The core writer does the work; this only bends its output where the core's
-/// signature cannot — a tab for each level, a carriage return before each line
-/// feed. A JSON string never contains a raw line feed (it is escaped), so
-/// rewriting line endings cannot touch a value.
 pub fn format(value : Json, style~ : Format = pretty) -> String {
   if style.indent == 0 && !style.tabs {
     return @moonjson.dumps(value, sort=style.sort, ascii=style.ascii)
   }
-  let width : Int32 = if style.tabs { 1 } else { style.indent }
-  let base = @moonjson.dumps(
-    value,
-    indent=width,
-    sort=style.sort,
-    ascii=style.ascii,
-  )
-  let mut text = base
-  if style.tabs {
-    text = leading_spaces_to_tabs(text, width)
+  let base = if style.max_width > 0 {
+    let out = StringBuilder()
+    write_width(out, value, style, 0)
+    out.to_string()
+  } else {
+    let width : Int32 = if style.tabs { 1 } else { style.indent }
+    let raw = @moonjson.dumps(
+      value,
+      indent=width,
+      sort=style.sort,
+      ascii=style.ascii,
+    )
+    if style.tabs {
+      leading_spaces_to_tabs(raw, width)
+    } else {
+      raw
+    }
   }
   if style.crlf {
-    text = lf_to_crlf(text)
+    lf_to_crlf(base)
+  } else {
+    base
   }
-  text
 }
 
 ///|
-/// Read a document and write it back in the chosen shape — the text-to-text
-/// entry point, what `python -m json.tool` does.
+fn write_indent(out : StringBuilder, style : Format, level : Int32) -> Unit {
+  if style.tabs {
+    for _ in 0..<level {
+      out.write_char('\t')
+    }
+  } else {
+    for _ in 0..<(style.indent * level) {
+      out.write_char(' ')
+    }
+  }
+}
+
+///|
+fn write_width(
+  out : StringBuilder,
+  value : Json,
+  style : Format,
+  level : Int32,
+) -> Unit {
+  let compact = @moonjson.dumps(value, sort=style.sort, ascii=style.ascii)
+  let prefix = if style.tabs { level * 2 } else { level * style.indent }
+  if prefix + compact.length() <= style.max_width {
+    out.write_string(compact)
+    return
+  }
+  match value {
+    Array(items) => {
+      if items.length() == 0 {
+        out.write_string("[]")
+        return
+      }
+      out.write_char('[')
+      for i, item in items {
+        if i > 0 {
+          out.write_char(',')
+        }
+        out.write_char('\n')
+        write_indent(out, style, level + 1)
+        write_width(out, item, style, level + 1)
+      }
+      out.write_char('\n')
+      write_indent(out, style, level)
+      out.write_char(']')
+    }
+    Object(members) => {
+      if members.length() == 0 {
+        out.write_string("{}")
+        return
+      }
+      let keys : Array[String] = []
+      for k, _ in members {
+        keys.push(k)
+      }
+      if style.sort {
+        keys.sort()
+      }
+      out.write_char('{')
+      for i, k in keys {
+        if i > 0 {
+          out.write_char(',')
+        }
+        out.write_char('\n')
+        write_indent(out, style, level + 1)
+        out.write_string(@moonjson.dumps(Json::string(k), ascii=style.ascii))
+        out.write_string(": ")
+        write_width(out, members.get(k).unwrap(), style, level + 1)
+      }
+      out.write_char('\n')
+      write_indent(out, style, level)
+      out.write_char('}')
+    }
+    _ => out.write_string(compact)
+  }
+}
+
+///|
+/// Read a document and write it back in the chosen shape.
 pub fn reformat(
   text : StringView,
   style~ : Format = pretty,
@@ -111,9 +207,6 @@ pub fn reformat_bytes(
 }
 
 ///|
-/// Replace the run of spaces that starts each line with the same number of
-/// levels written as tabs. Only the leading run is touched, so the spaces
-/// inside a string are left alone.
 fn leading_spaces_to_tabs(text : String, width : Int32) -> String {
   let view = text[:]
   let out = StringBuilder()
@@ -151,7 +244,6 @@ fn leading_spaces_to_tabs(text : String, width : Int32) -> String {
 }
 
 ///|
-/// Put a carriage return before every line feed.
 fn lf_to_crlf(text : String) -> String {
   let view = text[:]
   let out = StringBuilder()

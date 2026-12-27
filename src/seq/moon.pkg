@@ -1,0 +1,8 @@
+// JSON Text Sequences, RFC 7464: https://www.rfc-editor.org/rfc/rfc7464
+//
+// Each JSON value is preceded by ASCII RS (0x1E) and followed by LF (0x0A),
+// allowing streaming readers to resynchronize after truncated records.
+import {
+  "moonbitstack/moonjson",
+  "moonbitlang/core/encoding/utf8",
+}

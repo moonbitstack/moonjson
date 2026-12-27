@@ -1,0 +1,52 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonjson/edn"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
+}
+
+// Values
+pub fn dump(@json.Json) -> Bytes
+
+pub fn dumps(@json.Json) -> String
+
+pub fn format(EdnValue) -> String
+
+pub fn load(BytesView, flavor? : @moonjson.Flavor, bom? : Bool) -> @json.Json raise @moonjson.Refused
+
+pub fn loads(StringView, flavor? : @moonjson.Flavor) -> @json.Json raise @moonjson.Refused
+
+pub fn parse(StringView, flavor? : @moonjson.Flavor) -> EdnValue raise @moonjson.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EdnValue {
+  Nil
+  Bool(Bool)
+  Int(Int64)
+  BigInt(String)
+  Float(Double)
+  Decimal(String)
+  Char(Char)
+  String(String)
+  Symbol(String?, String)
+  Keyword(String?, String)
+  List(Array[EdnValue])
+  Vector(Array[EdnValue])
+  Set(Array[EdnValue])
+  Map(Array[(EdnValue, EdnValue)])
+  Tag(String, EdnValue)
+}
+pub fn EdnValue::equal(Self, Self) -> Bool
+pub fn EdnValue::from_json(@json.Json) -> Self
+pub fn EdnValue::not_equal(Self, Self) -> Bool
+pub fn EdnValue::to_json(Self) -> @json.Json
+pub fn EdnValue::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

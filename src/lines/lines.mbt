@@ -24,7 +24,7 @@ pub fn loads_all(
       }
       let line = input[start:end]
       if !line.is_blank() {
-        out.push(@moonjson.loads(line, flavor))
+        out.push(@moonjson.loads(line, flavor~))
       }
       start = i + 1
     }

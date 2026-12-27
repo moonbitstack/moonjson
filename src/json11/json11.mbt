@@ -16,7 +16,7 @@ pub fn loads(
   input : StringView,
   flavor~ : @moonjson.Flavor = @moonjson.strict,
 ) -> Json raise @moonjson.Refused {
-  @moonjson.loads(input, flavor)
+  @moonjson.loads(input, flavor~)
 }
 
 ///|
@@ -29,7 +29,7 @@ pub fn load(
   flavor~ : @moonjson.Flavor = @moonjson.strict,
   bom~ : Bool = true,
 ) -> Json raise @moonjson.Refused {
-  @moonjson.load(input, flavor, bom~)
+  @moonjson.load(input, flavor~, bom~)
 }
 
 ///|

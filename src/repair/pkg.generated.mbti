@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonjson/repair"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonjson/patch",
+}
+
+// Values
+pub fn repair(StringView, flavor? : @moonjson.Flavor) -> @json.Json raise @moonjson.Refused
+
+pub fn repair_text(StringView) -> String
+
+// Errors
+
+// Types and methods
+pub struct PartialParser {
+  buf : StringBuilder
+  flavor : @moonjson.Flavor
+  mut prev : @json.Json
+  mut has_prev : Bool
+}
+pub fn PartialParser::feed(Self, StringView) -> PartialStep raise @moonjson.Refused
+pub fn PartialParser::finish(Self) -> PartialStep raise @moonjson.Refused
+pub fn PartialParser::new(flavor? : @moonjson.Flavor) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PartialStep {
+  snapshot : @json.Json
+  delta : Array[@patch.Operation]
+  complete : Bool
+}
+pub fn PartialStep::equal(Self, Self) -> Bool
+pub fn PartialStep::not_equal(Self, Self) -> Bool
+pub fn PartialStep::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

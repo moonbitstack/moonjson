@@ -84,15 +84,12 @@ test "each extra, and what strict JSON says to it" {
   for case in cases {
     let (json5, strict) = case
     assert_eq(@json5.dumps(@json5.loads(json5)), strict)
-    try @moonjson.loads(json5[:], @moonjson.strict) |> ignore catch {
+    try @moonjson.loads(json5[:]) |> ignore catch {
       _ => ()
     } noraise {
       _ =>
         // A few of these are valid JSON too; the ones that are must agree.
-        assert_eq(
-          @json5.dumps(@moonjson.loads(json5[:], @moonjson.strict)),
-          strict,
-        )
+        assert_eq(@json5.dumps(@moonjson.loads(json5[:])), strict)
     }
   }
 }

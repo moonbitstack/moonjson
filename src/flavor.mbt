@@ -70,6 +70,12 @@ pub(all) struct Flavor {
   surrogates : Bool
   /// What a repeated member name means.
   duplicates : Duplicates
+  /// Maximum input size in bytes/code units; `<= 0` means unlimited.
+  max_bytes : Int32
+  /// Maximum decoded string size in code units; `<= 0` means unlimited.
+  max_string_bytes : Int32
+  /// Maximum total object members accepted in one document; `<= 0` means unlimited.
+  max_keys : Int32
 }
 
 ///|
@@ -91,6 +97,9 @@ pub let strict : Flavor = {
   depth: 500,
   surrogates: false,
   duplicates: Last,
+  max_bytes: 0,
+  max_string_bytes: 0,
+  max_keys: 0,
 }
 
 ///|
@@ -115,6 +124,9 @@ pub let relaxed : Flavor = {
   depth: 500,
   surrogates: false,
   duplicates: Last,
+  max_bytes: 0,
+  max_string_bytes: 0,
+  max_keys: 0,
 }
 
 ///|
@@ -133,6 +145,9 @@ pub fn Flavor::new(
   depth~ : Int32 = strict.depth,
   surrogates~ : Bool = strict.surrogates,
   duplicates~ : Duplicates = strict.duplicates,
+  max_bytes~ : Int32 = strict.max_bytes,
+  max_string_bytes~ : Int32 = strict.max_string_bytes,
+  max_keys~ : Int32 = strict.max_keys,
 ) -> Flavor {
   {
     comments,
@@ -145,6 +160,9 @@ pub fn Flavor::new(
     depth,
     surrogates,
     duplicates,
+    max_bytes,
+    max_string_bytes,
+    max_keys,
   }
 }
 
@@ -164,6 +182,9 @@ pub fn Flavor::resolve(
   depth? : Int32,
   surrogates? : Bool,
   duplicates? : Duplicates,
+  max_bytes? : Int32,
+  max_string_bytes? : Int32,
+  max_keys? : Int32,
   wins~ : @moonknob.Wins = Extra,
   clash~ : @moonknob.OnClash[Flavor] = Ignore,
   loc~ : SourceLoc,
@@ -200,6 +221,13 @@ pub fn Flavor::resolve(
     depth: merge.pick("depth", flavor.depth, depth),
     surrogates: merge.pick("surrogates", flavor.surrogates, surrogates),
     duplicates: merge.pick("duplicates", flavor.duplicates, duplicates),
+    max_bytes: merge.pick("max_bytes", flavor.max_bytes, max_bytes),
+    max_string_bytes: merge.pick(
+      "max_string_bytes",
+      flavor.max_string_bytes,
+      max_string_bytes,
+    ),
+    max_keys: merge.pick("max_keys", flavor.max_keys, max_keys),
   }
   merge.settle(
     clash,

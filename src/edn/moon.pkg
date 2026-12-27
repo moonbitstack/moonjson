@@ -1,0 +1,10 @@
+// Clojure EDN (Extensible Data Notation): https://github.com/edn-format/edn
+//
+// Dual-layer codec: lossless `EdnValue` AST (`parse` / `format`) and narrow-waist
+// `@json.Json` projection (`loads` / `load` / `dumps` / `dump`) supporting
+// Elle/Jepsen `.edn` <-> `.json` transaction history interop.
+import {
+  "moonbitstack/moonjson",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+}

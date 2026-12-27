@@ -7,9 +7,9 @@ import {
 }
 
 // Values
-pub fn dump(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool) -> Bytes
+pub fn dump(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool, unquoted? : Bool, single? : Bool) -> Bytes
 
-pub fn dumps(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool) -> String
+pub fn dumps(@json.Json, indent? : Int32, ascii? : Bool, sort? : Bool, unquoted? : Bool, single? : Bool) -> String
 
 pub fn load(BytesView, flavor? : @moonjson.Flavor, bom? : Bool) -> @json.Json raise @moonjson.Refused
 

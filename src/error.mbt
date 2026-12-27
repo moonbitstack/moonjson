@@ -55,6 +55,8 @@ pub(all) suberror Refused {
   BadUtf8(At)
   /// A member name that appears twice, when the dialect refuses that.
   Repeated(At, String)
+  /// An input, string, or key-count quota configured in `Flavor` was exceeded.
+  Exceeded(At, String)
   // Binary formats, where there is no text and so no line to name: `at` is the
   // byte offset from the start of the document.
   /// The document ended inside a value.
@@ -118,7 +120,7 @@ pub fn Refused::at(self : Refused) -> At? {
     | Trailing(spot)
     | TooDeep(spot)
     | BadUtf8(spot) => Some(spot)
-    Repeated(spot, _) => Some(spot)
+    Repeated(spot, _) | Exceeded(spot, _) => Some(spot)
     Short(_)
     | Extra(_)
     | Bad(..)
@@ -156,6 +158,7 @@ pub fn Refused::message(self : Refused) -> String {
     BadUtf8(spot) => spot_text(spot) + "these bytes are not UTF-8"
     Repeated(spot, name) =>
       spot_text(spot) + "the member " + quoted(name) + " appears twice"
+    Exceeded(spot, why) => spot_text(spot) + "limit exceeded: " + why
     Short(at~) =>
       "byte " + at.to_string() + ": the document ends inside a value"
     Extra(at~) => "byte " + at.to_string() + ": something follows the value"

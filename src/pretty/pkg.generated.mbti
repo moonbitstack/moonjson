@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
 }
 
 // Values
@@ -26,10 +27,13 @@ pub(all) struct Format {
   crlf : Bool
   sort : Bool
   ascii : Bool
+  max_width : Int32
 }
 pub fn Format::equal(Self, Self) -> Bool
-pub fn Format::new(indent? : Int32, tabs? : Bool, crlf? : Bool, sort? : Bool, ascii? : Bool) -> Self
+pub fn Format::new(indent? : Int32, tabs? : Bool, crlf? : Bool, sort? : Bool, ascii? : Bool, max_width? : Int32) -> Self
 pub fn Format::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn Format::resolve(style? : Self, indent? : Int32, tabs? : Bool, crlf? : Bool, sort? : Bool, ascii? : Bool, max_width? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 pub fn Format::to_repr(Self) -> @debug.Repr
 
 // Type aliases
